@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "tools": {
+    "h3": {"provider": "minimax-h3", "modalities": ["video"], "readiness": ["minimax-h3"], "executors": ["adapter"], "prompt_reference": "references/13-minimax-h3-prompt-rules.md"},
+    "comfyui": {"provider": "comfyui", "modalities": ["image", "video"], "readiness": ["comfyui"], "executors": ["adapter"], "prompt_reference": "references/09-zealman-comfyui-api.md"},
+    "comfyui_to_h3": {"provider": "minimax-h3", "modalities": ["video"], "readiness": ["comfyui", "minimax-h3"], "executors": ["adapter"], "prompt_reference": "references/06-two-image-workflow-paths.md"},
+    "muse": {"provider": "muse", "modalities": ["image", "video"], "readiness": ["muse"], "executors": ["external"], "prompt_reference": "references/28-muse-workflow.md"}
+  },
+  "models": {},
+  "prompt_plugins": {
+    "muse-prompts": {"stage": "video", "tools": ["muse"], "instruction_file": "../muse-video-prompt-skill/SKILL.md"},
+    "prompt-optimizer": {"stage": "both", "tools": ["*"], "instruction_file": "../prompt-optimizer/SKILL.md"}
+  }
+}

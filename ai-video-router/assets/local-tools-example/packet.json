@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "project_key": "ROUTER-BRIDGE-DEMO",
+  "source_files": [
+    "剧集/EP001/脚本.md",
+    "剧集/EP001/视觉设定.md",
+    "剧集/EP001/分镜.md",
+    "剧集/EP001/图片提示词.md",
+    "剧集/EP001/视频提示词.md",
+    "剧集/EP001/素材/transport-test.png"
+  ],
+  "records": [
+    {
+      "key": "project",
+      "app": "project-vault",
+      "kind": "project",
+      "data": {
+        "title": "总路由六工具桥接演示",
+        "status": "pre-prod",
+        "synopsis": "隔离测试；没有生成任务提交或费用。"
+      }
+    },
+    {
+      "key": "EP001/script",
+      "app": "project-vault",
+      "kind": "script",
+      "parent": "project",
+      "data": {
+        "title": "EP001",
+        "content": {
+          "$text": "剧集/EP001/脚本.md"
+        }
+      }
+    },
+    {
+      "key": "EP001/IMG-DEMO",
+      "app": "prompt-vault",
+      "kind": "asset",
+      "data": {
+        "title": "角色甲（传输测试）",
+        "category": "character",
+        "prompt": "9:16 竖幅；角色甲，灰蓝外衣。",
+        "tags": [
+          "路由桥接演示"
+        ],
+        "notes": "仅传输测试，图片未经视觉批准，不是可生产 REF。"
+      }
+    },
+    {
+      "key": "EP001/image/v1",
+      "app": "prompt-vault",
+      "kind": "image",
+      "parent": "EP001/IMG-DEMO",
+      "data": {
+        "file": {
+          "$path": "剧集/EP001/素材/transport-test.png"
+        }
+      }
+    },
+    {
+      "key": "EP001/character",
+      "app": "project-vault",
+      "kind": "character",
+      "parent": "project",
+      "data": {
+        "name": "角色甲",
+        "appearance": "灰蓝外衣",
+        "prompt_ref": {
+          "$id": "EP001/IMG-DEMO"
+        }
+      }
+    },
+    {
+      "key": "storyboard",
+      "app": "shot-desk",
+      "kind": "project",
+      "data": {
+        "title": "总路由六工具桥接演示"
+      }
+    },
+    {
+      "key": "EP001/SHOT-001/project-vault",
+      "app": "project-vault",
+      "kind": "shot",
+      "parent": "project",
+      "data": {
+        "episode": 1,
+        "scene_num": 1,
+        "shot_num": 1,
+        "description": "角色甲看向关闭的门",
+        "character_ids": [
+          {
+            "$id": "EP001/character"
+          }
+        ],
+        "status": "todo",
+        "prompt": "草稿；未准备生产"
+      }
+    },
+    {
+      "key": "EP001/SHOT-001/shot-desk",
+      "app": "shot-desk",
+      "kind": "shot",
+      "parent": "storyboard",
+      "data": {
+        "episode": 1,
+        "scene_num": 1,
+        "shot_num": 1,
+        "description": "角色甲看向关闭的门",
+        "characters": [
+          "角色甲"
+        ],
+        "status": "todo",
+        "prompt": "草稿；未准备生产"
+      }
+    },
+    {
+      "key": "EP001/MOTION-001/attempt-01",
+      "app": "gen-log",
+      "kind": "task",
+      "data": {
+        "title": "EP001/MOTION-001（仅登记）",
+        "model": "未选择；禁止生产",
+        "status": "pending",
+        "shot_id": {
+          "$id": "EP001/SHOT-001/project-vault"
+        },
+        "ref_asset_id": {
+          "$id": "EP001/IMG-DEMO"
+        },
+        "prompt_positive": "草稿；没有提交生成",
+        "notes": "仅验证记录关联，不是实际 provider 任务。"
+      }
+    },
+    {
+      "key": "scan-media",
+      "app": "media-tools",
+      "kind": "scan",
+      "data": {
+        "directory": {
+          "$path": "剧集/EP001/素材"
+        }
+      }
+    },
+    {
+      "key": "scan-skills",
+      "app": "skill-desk",
+      "kind": "scan",
+      "data": {
+        "directory": {
+          "$path": "skills"
+        }
+      }
+    }
+  ]
+}

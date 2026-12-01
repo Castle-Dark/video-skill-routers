@@ -1,0 +1,7 @@
+interface:
+  display_name: "代码视频工作室"
+  short_description: "沿用项目分镜制作可编辑代码动画，需要模型素材时交接给模型制作分支"
+  default_prompt: "使用 $code-video-studio，沿用当前项目、镜头和素材，确定渲染路线后制作代码视频；需要模型素材时只交接对应子任务。"
+
+policy:
+  allow_implicit_invocation: true

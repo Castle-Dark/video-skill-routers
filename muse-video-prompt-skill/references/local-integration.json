@@ -1,0 +1,12 @@
+{
+  "upstream_skill": {
+    "repository": "https://github.com/masonmosen/muse-video-prompt-skill",
+    "revision": "0885b51e9b96da786939882751d929c186e9378b",
+    "license": "MIT"
+  },
+  "external_case_library": {
+    "repository": "https://github.com/apimodels/muse-video-prompts",
+    "relative_location_in_codex_home": "tools/muse-video-prompts",
+    "license": "CC BY 4.0 for repository-owned material; individual prompts are credited to their creators"
+  }
+}

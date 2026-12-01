@@ -1,0 +1,7 @@
+interface:
+  display_name: "视频制作总入口"
+  short_description: "选择模型生成或代码制作路线，统一项目镜头与素材交接，避免重复调度"
+  default_prompt: "使用 $video-skills-router，为我的视频任务选择唯一制作负责方，沿用项目、镜头与素材；模型提示词之前先确定生成工具。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,8 @@
+interface:
+  display_name: "AI 视频模型制作"
+  short_description: "先确定视频生成工具与模型，再编写提示词并衔接生产、剪辑和验收"
+  brand_color: "#B78935"
+  default_prompt: "使用 $ai-video-router 负责模型生成分支，沿用当前项目与镜头，先确定视频工具和模型再写提示词；需要代码插段时显式交接，不重复分流。"
+
+policy:
+  allow_implicit_invocation: true

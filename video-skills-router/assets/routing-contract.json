@@ -1,0 +1,9 @@
+{
+  "version": "three-video-routes/1",
+  "coordinator": "video-skills-router",
+  "aliases": {"codex-video-studio": "code-video-studio"},
+  "owners": {"ai-video-router": "模型选择、图片/视频提示词和模型生产", "code-video-studio": "代码动画、预览与本地渲染"},
+  "runtime_dependencies": ["short-drama-produce", "muse-video-prompt-skill", "prompt-optimizer"],
+  "shared_fields": ["workspace_id", "actor_id", "project_id", "shots", "assets", "selection"],
+  "rules": ["每个任务只有一个 owner；混合作品按镜头/任务拆分", "子任务返回产物和状态，不重新调用总入口", "沿用既有项目、镜头、素材 ID，不另建副本", "模型提示词之前先确定目标视频工具，独立生图只需图片工具", "代码分支先确定渲染路线，需要模型素材时显式交接 AI 子任务"]
+}
